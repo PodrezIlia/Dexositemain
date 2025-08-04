@@ -191,6 +191,7 @@ function typeWriter(element, text, speed = 100) {
 
 // Mobile Services Carousel Functionality
 document.addEventListener('DOMContentLoaded', function() {
+<<<<<<< HEAD
     const servicesCarousel = document.querySelector('.services-carousel');
     const featuresCarousel = document.querySelector('.features-carousel');
     const pricingCarousel = document.querySelector('.pricing-carousel');
@@ -199,6 +200,12 @@ document.addEventListener('DOMContentLoaded', function() {
     function initCarousel(carousel) {
         if (!carousel) return;
         
+=======
+    const carousel = document.querySelector('.services-carousel');
+    
+    // Only initialize carousel on mobile devices
+    if (carousel && window.innerWidth <= 768) {
+>>>>>>> 845a0a9822b8b8803779428377a112e681d2f2a0
         const track = carousel.querySelector('.carousel-track');
         const slides = carousel.querySelectorAll('.carousel-slide');
         const prevBtn = carousel.querySelector('.carousel-btn-prev');
@@ -207,6 +214,7 @@ document.addEventListener('DOMContentLoaded', function() {
         
         let currentSlide = 0;
         const totalSlides = slides.length;
+<<<<<<< HEAD
         let isInitialized = false;
         
         // Initialize carousel
@@ -217,10 +225,18 @@ document.addEventListener('DOMContentLoaded', function() {
             updateCarousel();
             updateIndicators();
             isInitialized = true;
+=======
+        
+        // Initialize carousel
+        function initCarousel() {
+            updateCarousel();
+            updateIndicators();
+>>>>>>> 845a0a9822b8b8803779428377a112e681d2f2a0
         }
         
         // Update carousel position
         function updateCarousel() {
+<<<<<<< HEAD
             if (!track) return;
 ;
             let translateX;
@@ -237,21 +253,31 @@ document.addEventListener('DOMContentLoaded', function() {
                 // Default fallback
                 translateX = -currentSlide * 100;
             }
+=======
+            const translateX = -currentSlide * 100;
+>>>>>>> 845a0a9822b8b8803779428377a112e681d2f2a0
             track.style.transform = `translateX(${translateX}%)`;
         }
         
         // Update indicator states
         function updateIndicators() {
             indicators.forEach((indicator, index) => {
+<<<<<<< HEAD
                 if (indicator) {
                     indicator.classList.toggle('active', index === currentSlide);
                 }
+=======
+                indicator.classList.toggle('active', index === currentSlide);
+>>>>>>> 845a0a9822b8b8803779428377a112e681d2f2a0
             });
         }
         
         // Go to specific slide
         function goToSlide(slideIndex) {
+<<<<<<< HEAD
             if (slideIndex < 0 || slideIndex >= totalSlides) return;
+=======
+>>>>>>> 845a0a9822b8b8803779428377a112e681d2f2a0
             currentSlide = slideIndex;
             updateCarousel();
             updateIndicators();
@@ -275,25 +301,34 @@ document.addEventListener('DOMContentLoaded', function() {
         if (prevBtn) {
             prevBtn.addEventListener('click', function(e) {
                 e.preventDefault();
+<<<<<<< HEAD
                 e.stopPropagation();
                 if (window.innerWidth <= 768) {
                     prevSlide();
                 }
+=======
+                prevSlide();
+>>>>>>> 845a0a9822b8b8803779428377a112e681d2f2a0
             });
         }
         
         if (nextBtn) {
             nextBtn.addEventListener('click', function(e) {
                 e.preventDefault();
+<<<<<<< HEAD
                 e.stopPropagation();
                 if (window.innerWidth <= 768) {
                     nextSlide();
                 }
+=======
+                nextSlide();
+>>>>>>> 845a0a9822b8b8803779428377a112e681d2f2a0
             });
         }
         
         // Event listeners for indicators
         indicators.forEach((indicator, index) => {
+<<<<<<< HEAD
             if (indicator) {
                 indicator.addEventListener('click', function(e) {
                     e.preventDefault();
@@ -303,6 +338,12 @@ document.addEventListener('DOMContentLoaded', function() {
                     }
                 });
             }
+=======
+            indicator.addEventListener('click', function(e) {
+                e.preventDefault();
+                goToSlide(index);
+            });
+>>>>>>> 845a0a9822b8b8803779428377a112e681d2f2a0
         });
         
         // Touch/swipe support for mobile
@@ -311,18 +352,29 @@ document.addEventListener('DOMContentLoaded', function() {
         let isDragging = false;
         
         function handleTouchStart(e) {
+<<<<<<< HEAD
             if (window.innerWidth > 768) return;
+=======
+>>>>>>> 845a0a9822b8b8803779428377a112e681d2f2a0
             startX = e.touches[0].clientX;
             isDragging = true;
         }
         
         function handleTouchMove(e) {
+<<<<<<< HEAD
             if (!isDragging || window.innerWidth > 768) return;
+=======
+            if (!isDragging) return;
+>>>>>>> 845a0a9822b8b8803779428377a112e681d2f2a0
             endX = e.touches[0].clientX;
         }
         
         function handleTouchEnd() {
+<<<<<<< HEAD
             if (!isDragging || window.innerWidth > 768) return;
+=======
+            if (!isDragging) return;
+>>>>>>> 845a0a9822b8b8803779428377a112e681d2f2a0
             
             const diff = startX - endX;
             const threshold = 50; // Minimum swipe distance
@@ -341,6 +393,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
         
         // Add touch event listeners
+<<<<<<< HEAD
         if (track) {
             track.addEventListener('touchstart', handleTouchStart, { passive: true });
             track.addEventListener('touchmove', handleTouchMove, { passive: true });
@@ -396,4 +449,46 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
     });
+=======
+        track.addEventListener('touchstart', handleTouchStart, { passive: true });
+        track.addEventListener('touchmove', handleTouchMove, { passive: true });
+        track.addEventListener('touchend', handleTouchEnd, { passive: true });
+        
+        // Keyboard navigation support
+        document.addEventListener('keydown', function(e) {
+            if (window.innerWidth <= 768) {
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    prevSlide();
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    nextSlide();
+                }
+            }
+        });
+        
+        // Initialize carousel
+        initCarousel();
+        
+        // Re-initialize on window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth <= 768) {
+                // Re-initialize if switching to mobile
+                if (!carousel.classList.contains('initialized')) {
+                    initCarousel();
+                    carousel.classList.add('initialized');
+                }
+            } else {
+                // Reset if switching to desktop
+                carousel.classList.remove('initialized');
+                currentSlide = 0;
+                updateCarousel();
+                updateIndicators();
+            }
+        });
+        
+        // Mark as initialized
+        carousel.classList.add('initialized');
+    }
+>>>>>>> 845a0a9822b8b8803779428377a112e681d2f2a0
 }); 
